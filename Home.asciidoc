@@ -19,16 +19,34 @@ This library consists of a set of general use libraries (which you are free to u
 
 == Concepts
 
+=== Activities
+
+
+
 === Thread handling
 
 I don not provide any awesome utility classes (Serices, Tasks, whatever) to hide the most prominent detail about javafx: +
 
-*It is a multithreaded framework involving all the pain related to syncing at least 2 or more threads together* +
+*JavaFX is a multithreaded framework involving all the pain related to syncing at least 2 or more threads together* +
 
 There is one general rule:
 
 *Never use Platform.runLater(...) to invoke anything in the ui thread (unless you are sure)*
 
+If you have a large team of developers programming a lot of different dialogs you want to prevent that
+the backgrounded process of one part of the programm comes back after it was blocked for some time and executes
+code on the UI that makes no sense anymore because you are in a totally different activity.
+
+The enhanced control we need is already present in the standard JDK:
+
+== ExecutorService
+
+An executorsservice is great, because it gives you control about how many threads are started and it can be shut down.
+Therefore we
+
+== CompletableFuture
+* ExecutorService
+* CompletableFuture
 
 
 === Guice modules
