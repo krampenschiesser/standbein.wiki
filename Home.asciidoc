@@ -5,3 +5,31 @@
 
 So you decided to take a further look into the standbein library.
 Before get started take a quick grasp at the basics of dependency injection and guice, as this is the foundation of the library.
+
+== Components of standbein
+
+This library consists of a set of general use libraries (which you are free to use on their own) and the main application library.
+
+* link:I18N.asciidoc[i18n]: The internationalization module (basically handling property files)
+* link:Eventsystem.asciidoc[Eventsystem]: The lightweight event bus.
+* link:Launch.asciidoc[Launch and services]: Predefined application startup with runlevels.
+* link:Validation.asciidoc[Validation]: 8 class validation system.
+* link:Activity.asciidoc[Activity context]: A CDI like proxied scope to control the lifecycle of dialogs/activities.
+* link:Datastore.asciidoc[Loading/saving model binding]: A predefined approach to have the general load, bind, edit, save cycle.
+
+== Concepts
+
+=== Thread handling
+
+I don not provide any awesome utility classes (Serices, Tasks, whatever) to hide the most prominent detail about javafx: +
+
+*It is a multithreaded framework involving all the pain related to syncing at least 2 or more threads together* +
+
+There is one general rule:
+
+*Never use Platform.runLater(...) to invoke anything in the ui thread (unless you are sure)*
+
+
+
+=== Guice modules
+
